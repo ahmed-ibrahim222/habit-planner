@@ -25,7 +25,7 @@ export default function TodayRing({ habits, values, doneCount }) {
         const path = arc(i * slice + GAP / 2, (i + 1) * slice - GAP / 2)
         return (
           <g key={habit.id} fill="none" strokeWidth="14">
-            <path d={path} stroke="#fff" />
+            <path d={path} className="stroke-surface" />
             <path
               d={path}
               stroke={colour}

@@ -4,9 +4,14 @@
 
 @theme {
   --font-sans: 'Baloo Bhaijaan 2 Variable', system-ui, sans-serif;
-  --color-page: #eceefb;
-  --color-ink: #211c4a;
-  --color-muted: #5b5780;
+  --color-page: #15122e;
+  --color-surface: #262148;
+  --color-ink: #f3f1ff;
+  --color-muted: #b3aed6;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 body {

@@ -1,6 +1,6 @@
 import { isDone, progress } from '../lib/habits.js'
 
-const TILE = 'relative isolate flex h-44 w-full flex-col overflow-hidden rounded-3xl bg-white p-4 text-start'
+const TILE = 'relative isolate flex h-44 w-full flex-col overflow-hidden rounded-3xl bg-surface p-4 text-start'
 
 function targetLabel(habit) {
   if (habit.target_type === 'amount') return `${habit.target_value} ${habit.unit} a day`
@@ -13,18 +13,20 @@ function targetLabel(habit) {
 // The tile fills with the area's colour from the bottom as the habit gets done.
 function TileContent({ habit, area, value }) {
   const colour = habit.colour ?? area.colour
+  // Darkened so the light text stays readable while the fill is halfway up.
+  const fill = `color-mix(in srgb, ${colour} 45%, var(--color-page))`
   return (
     <>
-      <span aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: colour, opacity: 0.22 }} />
+      <span aria-hidden="true" className="absolute inset-0 -z-10" style={{ background: colour, opacity: 0.12 }} />
       <span
         aria-hidden="true"
         className="absolute inset-0 -z-10 origin-bottom transition-transform duration-300 motion-reduce:transition-none"
-        style={{ background: colour, transform: `scaleY(${progress(habit, value)})` }}
+        style={{ background: fill, transform: `scaleY(${progress(habit, value)})` }}
       />
       <span className="flex items-start justify-between">
         <span aria-hidden="true" className="text-3xl">{habit.icon ?? area.icon}</span>
         {isDone(habit, value) && (
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 rounded-full bg-ink p-1.5 text-white">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 rounded-full p-1.5 text-page" style={{ background: colour }}>
             <path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
@@ -46,7 +48,7 @@ export default function HabitTile({ habit, area, value, onChange }) {
   }
 
   const step = habit.target_value >= 10 ? 5 : 0.5
-  const stepButton = 'size-10 shrink-0 cursor-pointer rounded-full bg-white text-2xl leading-none font-bold disabled:cursor-default disabled:opacity-50'
+  const stepButton = 'size-10 shrink-0 cursor-pointer rounded-full bg-page/60 text-2xl leading-none font-bold disabled:cursor-default disabled:opacity-50'
   return (
     <div className={TILE}>
       <TileContent habit={habit} area={area} value={value} />
