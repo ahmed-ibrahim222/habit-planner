@@ -1,6 +1,17 @@
 // Days are numbered like JavaScript's Date.getDay(): 0 = Sunday ... 6 = Saturday.
 export function habitsForDay(habits, day) {
-  return habits.filter((h) => h.is_active && h.days_of_week.includes(day))
+  return habits.filter((h) => h.is_active && (isFlexible(h) || h.days_of_week.includes(day)))
+}
+
+// A flexible habit has no fixed days, like "gym 3 to 5 times a week, whenever it fits".
+export function isFlexible(habit) {
+  return habit.days_of_week === null
+}
+
+// Habits that count in today's percentage. A flexible one counts only once it is done,
+// so a rest day never lowers the score.
+export function countedHabits(todaysHabits, values) {
+  return todaysHabits.filter((h) => !isFlexible(h) || isDone(h, values[h.id]))
 }
 
 // The value that counts as finished for one day.

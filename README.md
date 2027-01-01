@@ -1,6 +1,6 @@
 # Habit Planner
 
-A mobile-first web app for planning a week around seven life areas (study, gym, projects, outings, family, friends online, friends in person) and checking off habits each day.
+A mobile-first web app for planning a week around eight life areas (study, gym, projects, outings, family, friends online, friends in person, worship) and checking off habits each day.
 
 Built with React, Vite and Tailwind CSS. Supabase (PostgreSQL) comes in step 4.
 
@@ -32,4 +32,4 @@ npm run build   # production build in dist/
 - `src/App.jsx`: the Today screen and its state
 - `src/components/`: the habit tile and the progress ring
 - `src/lib/habits.js`: the rules (what is due today, what counts as done) and their tests
-- `src/data/mockData.js`: sample areas and habits, until the database replaces them
+- `src/data/mockData.js`: areas and habits, until the database replaces them

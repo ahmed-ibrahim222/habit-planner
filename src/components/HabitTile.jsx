@@ -5,6 +5,7 @@ const TILE = 'relative isolate flex h-44 w-full flex-col overflow-hidden rounded
 function targetLabel(habit) {
   if (habit.target_type === 'amount') return `${habit.target_value} ${habit.unit} a day`
   if (habit.target_type === 'times_per_week') {
+    if (habit.target_max) return `${habit.target_value} to ${habit.target_max} times a week`
     return habit.target_value === 1 ? 'Once a week' : `${habit.target_value} times a week`
   }
   return 'Every day'
@@ -47,7 +48,7 @@ export default function HabitTile({ habit, area, value, onChange }) {
     )
   }
 
-  const step = habit.target_value >= 10 ? 5 : 0.5
+  const step = ['hours', 'litres'].includes(habit.unit) ? 0.5 : 1
   const stepButton = 'size-10 shrink-0 cursor-pointer rounded-full bg-page/60 text-2xl leading-none font-bold disabled:cursor-default disabled:opacity-50'
   return (
     <div className={TILE}>

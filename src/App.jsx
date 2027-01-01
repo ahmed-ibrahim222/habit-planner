@@ -2,7 +2,7 @@ import { useState } from 'react'
 import HabitTile from './components/HabitTile.jsx'
 import TodayRing from './components/TodayRing.jsx'
 import { areas, habits } from './data/mockData.js'
-import { habitsForDay, isDone } from './lib/habits.js'
+import { countedHabits, habitsForDay, isDone } from './lib/habits.js'
 
 const dateFormat = new Intl.DateTimeFormat('en', {
   weekday: 'long',
@@ -16,7 +16,8 @@ export default function App() {
 
   const [today] = useState(() => new Date())
   const todaysHabits = habitsForDay(habits, today.getDay())
-  const doneCount = todaysHabits.filter((h) => isDone(h, values[h.id])).length
+  const counted = countedHabits(todaysHabits, values)
+  const doneCount = counted.filter((h) => isDone(h, values[h.id])).length
   const areaById = Object.fromEntries(areas.map((a) => [a.id, a]))
 
   function setValue(habitId, value) {
@@ -30,10 +31,10 @@ export default function App() {
           <h1 className="text-4xl leading-tight font-bold">Today</h1>
           <p className="text-lg text-muted">{dateFormat.format(today)}</p>
           <p className="mt-2 font-semibold">
-            {doneCount} of {todaysHabits.length} habits done
+            {doneCount} of {counted.length} habits done
           </p>
         </div>
-        <TodayRing habits={todaysHabits} values={values} doneCount={doneCount} />
+        <TodayRing habits={counted} values={values} doneCount={doneCount} />
       </header>
 
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
