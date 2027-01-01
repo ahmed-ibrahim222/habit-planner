@@ -24,10 +24,10 @@ npm run build   # production build in dist/
 - [ ] 6. Habits screen: add, edit, pause
 - [ ] 7. Week plan
 - [ ] 8. Progress: week strip and streaks
-- [ ] 9. Installable on the phone (PWA)
+- [x] 9. Installable on a phone or tablet (PWA)
 - [ ] 10. Use it for two weeks, then fix what gets in the way
 
-The Goals, Journal and Look back screens are early versions of ideas the plan keeps for later. Nothing is saved yet: a refresh starts over until step 5.
+The Goals, Journal and Look back screens are early versions of ideas the plan keeps for later. Data is saved in the browser of the device you use, until step 5 moves it to the database.
 
 ## Where things are
 
@@ -35,4 +35,4 @@ The Goals, Journal and Look back screens are early versions of ideas the plan ke
 - `src/components/`: one file per piece of the screen, such as `HabitTile.jsx`, `WeekStrip.jsx` and `YearPoster.jsx`
 - `src/components/HabitArt.jsx`: the drawings on the tiles
 - `src/lib/`: the rules (what is due, what counts as done, streaks, dates) and their tests
-- `src/data/mockData.js`: areas, habits, example goals and made-up history, until the database replaces them
+- `src/data/mockData.js`: areas, habits, and example goals, until the database replaces them

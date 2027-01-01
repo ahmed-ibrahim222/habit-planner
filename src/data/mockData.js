@@ -1,5 +1,3 @@
-import { addDays, dateKey } from '../lib/dates.js'
-
 // Areas and habits, kept here until step 4 moves them to the database.
 // Field names match the planned tables, plus target_max for a range like "3 to 5 times".
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6]
@@ -36,30 +34,8 @@ export const habits = [
 
 // Example goals. step is how much one tap on the + button adds.
 export const goals = [
-  { id: 1, area_id: 3, title: 'Finish 3 projects', target_value: 3, unit: 'projects', current_value: 1, step: 1, habit_ids: [5] },
+  { id: 1, area_id: 3, title: 'Finish 3 projects', target_value: 3, unit: 'projects', current_value: 0, step: 1, habit_ids: [5] },
   { id: 2, area_id: 1, title: 'Read 24 books', target_value: 24, unit: 'books', current_value: 0, step: 1, habit_ids: [4] },
-  { id: 3, area_id: 2, title: 'Go to the gym 150 times', target_value: 150, unit: 'visits', current_value: 4, step: 1, habit_ids: [6] },
-  { id: 4, area_id: 7, title: 'Meet friends 40 times', target_value: 40, unit: 'meetups', current_value: 2, step: 1, habit_ids: [10] },
+  { id: 3, area_id: 2, title: 'Go to the gym 150 times', target_value: 150, unit: 'visits', current_value: 0, step: 1, habit_ids: [6] },
+  { id: 4, area_id: 7, title: 'Meet friends 40 times', target_value: 40, unit: 'meetups', current_value: 0, step: 1, habit_ids: [10] },
 ]
-
-// Made-up check-ins and moods for the six days before today, so the week strip is not empty.
-// Each row: days ago, mood, { habitId: value }.
-const SAMPLE_DAYS = [
-  [6, 4, { 1: 5, 2: 1, 4: 2, 5: 1, 6: 1, 8: 1 }],
-  [5, 3, { 1: 5, 3: 1, 4: 1, 5: 1 }],
-  [4, 5, { 1: 5, 2: 1, 3: 1, 4: 2, 6: 1, 8: 1, 9: 1 }],
-  [3, 2, { 1: 4, 2: 1 }],
-  [2, 4, { 1: 5, 2: 1, 4: 2, 5: 1, 6: 1 }],
-  [1, 4, { 1: 5, 2: 1, 4: 2, 5: 1, 8: 1 }],
-]
-
-export function sampleHistory(today) {
-  const checkIns = {}
-  const dayLogs = {}
-  for (const [daysAgo, mood, values] of SAMPLE_DAYS) {
-    const key = dateKey(addDays(today, -daysAgo))
-    checkIns[key] = values
-    dayLogs[key] = { mood, journal_text: '' }
-  }
-  return { checkIns, dayLogs }
-}
