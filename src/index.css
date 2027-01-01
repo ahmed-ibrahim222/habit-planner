@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+/* One family that covers Latin and Arabic, ready for the Arabic interface later. */
+@import '@fontsource-variable/baloo-bhaijaan-2';
+
+@theme {
+  --font-sans: 'Baloo Bhaijaan 2 Variable', system-ui, sans-serif;
+  --color-page: #eceefb;
+  --color-ink: #211c4a;
+  --color-muted: #5b5780;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* The + and - buttons replace the browser's own number arrows. */
+input[type='number'] {
+  appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  appearance: none;
+}
