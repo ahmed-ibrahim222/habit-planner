@@ -18,7 +18,7 @@ npm run build   # production build in dist/
 
 - [ ] 1. Sketch the screens and list real habits
 - [ ] 2. Set up the project (code done; deploy to Vercel or Netlify still to do)
-- [x] 3. Today screen with sample data
+- [x] 3. Habits screen with sample data
 - [ ] 4. Create the tables in Supabase
 - [ ] 5. Connect the app to the database and add sign-in
 - [ ] 6. Habits screen: add, edit, pause
@@ -27,9 +27,12 @@ npm run build   # production build in dist/
 - [ ] 9. Installable on the phone (PWA)
 - [ ] 10. Use it for two weeks, then fix what gets in the way
 
+The Goals, Journal and Look back screens are early versions of ideas the plan keeps for later. Nothing is saved yet: a refresh starts over until step 5.
+
 ## Where things are
 
-- `src/App.jsx`: the Today screen and its state
-- `src/components/`: the habit tile and the progress ring
-- `src/lib/habits.js`: the rules (what is due today, what counts as done) and their tests
-- `src/data/mockData.js`: areas and habits, until the database replaces them
+- `src/App.jsx`: the page tabs and all the state
+- `src/components/`: one file per piece of the screen, such as `HabitTile.jsx`, `WeekStrip.jsx` and `YearPoster.jsx`
+- `src/components/HabitArt.jsx`: the drawings on the tiles
+- `src/lib/`: the rules (what is due, what counts as done, streaks, dates) and their tests
+- `src/data/mockData.js`: areas, habits, example goals and made-up history, until the database replaces them

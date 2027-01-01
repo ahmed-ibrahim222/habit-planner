@@ -1,13 +1,12 @@
 @import 'tailwindcss';
-/* One family that covers Latin and Arabic, ready for the Arabic interface later. */
-@import '@fontsource-variable/baloo-bhaijaan-2';
+@import '@fontsource-variable/inter';
 
 @theme {
-  --font-sans: 'Baloo Bhaijaan 2 Variable', system-ui, sans-serif;
-  --color-page: #15122e;
-  --color-surface: #262148;
-  --color-ink: #f3f1ff;
-  --color-muted: #b3aed6;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-page: #0d1226;
+  --color-ink: #f7f6f2;
+  --color-muted: #b4b9cc;
+  --color-glow: #fff6dc;
 }
 
 :root {
@@ -15,12 +14,25 @@
 }
 
 body {
-  background: var(--color-page);
+  min-height: 100vh;
   color: var(--color-ink);
+  background:
+    radial-gradient(60rem 30rem at 100% 0, #5a2230 0, transparent 70%),
+    radial-gradient(50rem 30rem at 0 100%, #17288a 0, transparent 70%),
+    var(--color-page);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .card {
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 1.25rem;
+    background: rgb(40 48 76 / 0.55);
+  }
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid #6ea0ff;
   outline-offset: 2px;
 }
 
@@ -31,4 +43,20 @@ input[type='number'] {
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button {
   appearance: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.pop {
+  transform-origin: center;
+  animation: pop 350ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
 }

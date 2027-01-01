@@ -1,54 +1,59 @@
 import { useState } from 'react'
-import HabitTile from './components/HabitTile.jsx'
-import TodayRing from './components/TodayRing.jsx'
-import { areas, habits } from './data/mockData.js'
-import { countedHabits, habitsForDay, isDone } from './lib/habits.js'
-
-const dateFormat = new Intl.DateTimeFormat('en', {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-})
+import Goals from './components/Goals.jsx'
+import HabitsView from './components/HabitsView.jsx'
+import LookBack from './components/LookBack.jsx'
+import Tabs from './components/Tabs.jsx'
+import YearPoster from './components/YearPoster.jsx'
+import { areas, goals as startingGoals, habits, sampleHistory } from './data/mockData.js'
+import { strongestHabit } from './lib/habits.js'
 
 export default function App() {
-  // What was logged today: { [habitId]: value }. Step 5 moves this to the check_ins table.
-  const [values, setValues] = useState({})
-
   const [today] = useState(() => new Date())
-  const todaysHabits = habitsForDay(habits, today.getDay())
-  const counted = countedHabits(todaysHabits, values)
-  const doneCount = counted.filter((h) => isDone(h, values[h.id])).length
-  const areaById = Object.fromEntries(areas.map((a) => [a.id, a]))
+  const [tab, setTab] = useState('habits')
+  const [yearPage, setYearPage] = useState('goals')
 
-  function setValue(habitId, value) {
-    setValues((current) => ({ ...current, [habitId]: value }))
-  }
+  // Everything lives here until step 5 saves it in the database.
+  const [history] = useState(() => sampleHistory(today))
+  const [checkIns, setCheckIns] = useState(history.checkIns)
+  const [dayLogs, setDayLogs] = useState(history.dayLogs)
+  const [goals, setGoals] = useState(startingGoals)
+  const [yearLine, setYearLine] = useState('')
+  const [review, setReview] = useState({ keep: '', stop: '', start: '' })
+
+  const year = today.getFullYear()
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pt-6 pb-12">
-      <header className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-4xl leading-tight font-bold">Today</h1>
-          <p className="text-lg text-muted">{dateFormat.format(today)}</p>
-          <p className="mt-2 font-semibold">
-            {doneCount} of {counted.length} habits done
-          </p>
-        </div>
-        <TodayRing habits={counted} values={values} doneCount={doneCount} />
+    <main className="mx-auto max-w-6xl px-3 pt-4 pb-10 sm:px-6 sm:pt-6">
+      <header className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-semibold">Me</h1>
+        <Tabs label="Pages" value={tab} onChange={setTab} options={[{ id: 'year', label: year }, { id: 'habits', label: 'Habits' }]} />
+        {tab === 'year' && (
+          <div className="sm:ml-auto">
+            <Tabs label="Year" value={yearPage} onChange={setYearPage} options={[{ id: 'goals', label: 'Goals' }, { id: 'lookback', label: `Look back at ${year - 1}` }]} />
+          </div>
+        )}
       </header>
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {todaysHabits.map((habit) => (
-          <li key={habit.id}>
-            <HabitTile
-              habit={habit}
-              area={areaById[habit.area_id]}
-              value={values[habit.id]}
-              onChange={(value) => setValue(habit.id, value)}
-            />
-          </li>
-        ))}
-      </ul>
+      {tab === 'habits' && (
+        <HabitsView
+          habits={habits}
+          areas={areas}
+          today={today}
+          checkIns={checkIns}
+          setCheckIns={setCheckIns}
+          dayLogs={dayLogs}
+          setDayLogs={setDayLogs}
+        />
+      )}
+      {tab === 'year' && yearPage === 'goals' && (
+        <div className="grid gap-3 grid-cols-1 md:grid-cols-[18rem_minmax(0,1fr)]">
+          <YearPoster today={today} line={yearLine} onLineChange={setYearLine} />
+          <Goals goals={goals} setGoals={setGoals} areas={areas} habits={habits} />
+        </div>
+      )}
+      {tab === 'year' && yearPage === 'lookback' && (
+        <LookBack review={review} setReview={setReview} strongest={strongestHabit(habits, checkIns, today)} />
+      )}
     </main>
   )
 }

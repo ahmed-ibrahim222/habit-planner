@@ -1,3 +1,5 @@
+import { addDays, dateKey } from './dates.js'
+
 // Days are numbered like JavaScript's Date.getDay(): 0 = Sunday ... 6 = Saturday.
 export function habitsForDay(habits, day) {
   return habits.filter((h) => h.is_active && (isFlexible(h) || h.days_of_week.includes(day)))
@@ -31,4 +33,38 @@ export function isDone(habit, value) {
 
 export function percentDone(doneCount, total) {
   return total === 0 ? 0 : Math.round((doneCount / total) * 100)
+}
+
+// checkIns looks like { '2027-01-01': { [habitId]: value } }.
+export function daySummary(habits, checkIns, date) {
+  const values = checkIns[dateKey(date)] ?? {}
+  const counted = countedHabits(habitsForDay(habits, date.getDay()), values)
+  const done = counted.filter((h) => isDone(h, values[h.id])).length
+  return { done, total: counted.length, percent: percentDone(done, counted.length) }
+}
+
+// Planned days done in a row, counting back from the given date.
+// Days the habit is not planned for are skipped, and a day still in progress does not break it.
+export function currentStreak(habit, checkIns, date) {
+  if (isFlexible(habit) || habit.days_of_week.length === 0) return 0
+  let streak = 0
+  for (let back = 0; ; back++) {
+    const day = addDays(date, -back)
+    if (!habit.days_of_week.includes(day.getDay())) continue
+    if (isDone(habit, checkIns[dateKey(day)]?.[habit.id])) streak++
+    else if (back > 0) return streak
+  }
+}
+
+// The habit done on the most days out of the seven ending on the given date.
+export function strongestHabit(habits, checkIns, date) {
+  let best = null
+  for (const habit of habits.filter((h) => h.is_active)) {
+    let days = 0
+    for (let back = 0; back < 7; back++) {
+      if (isDone(habit, checkIns[dateKey(addDays(date, -back))]?.[habit.id])) days++
+    }
+    if (days > (best?.days ?? 0)) best = { habit, days }
+  }
+  return best
 }
